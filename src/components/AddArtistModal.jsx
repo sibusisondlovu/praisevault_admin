@@ -1,4 +1,6 @@
+import { useState } from 'react';
 import toast from 'react-hot-toast';
+import api from '../services/api';
 
 function AddArtistModal({ isOpen, onClose, onArtistAdded }) {
     const [name, setName] = useState('');
@@ -56,7 +58,7 @@ function AddArtistModal({ isOpen, onClose, onArtistAdded }) {
                     </div>
                     <div className="flex justify-end space-x-2 pt-4">
                         <button type="button" onClick={onClose} className="px-4 py-2 text-gray-600 hover:text-gray-800 font-medium">Cancel</button>
-                        <button type="submit" disabled={loading} className="px-4 py-2 bg-primary text-white rounded-xl hover:bg-primary-dark font-medium shadow-lg shadow-primary/30 transition-all">{loading ? 'Saving...' : 'Add Artist'}</button>
+                        <button type="submit" disabled={loading} className="px-4 py-2 bg-orange-600 text-white rounded-xl hover:bg-orange-700 font-medium shadow-lg shadow-orange-500/30 transition-all">{loading ? 'Saving...' : 'Add Artist'}</button>
                     </div>
                 </form>
             </div>
